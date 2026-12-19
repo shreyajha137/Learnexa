@@ -6,7 +6,7 @@ import {
     getProfile,
     updateProfile,
     changePassword
-} from '../controller/authController.js';
+} from '../controllers/authController.js';
 import protect from '../middleware/auth.js'
 const router = express.Router();
 
@@ -27,12 +27,17 @@ const registerValidation = [
 ];
 
 const loginValidation = [
-    body('email')
-      .isEmail()
-      .normalizeEmail()
-      .withMessage('please provide a valid email'),
-    body('password')
-      .notEmpty('password is required')
+  body("email")
+    .notEmpty()
+    .withMessage("Email is required")
+    .isEmail()
+    .withMessage("Please provide a valid email"),
+
+  body("password")
+    .notEmpty()
+    .withMessage("Password is required")
+    .isLength({ min: 6 })
+    .withMessage("Password must be at least 6 characters long"),
 ];
 
 //public routes

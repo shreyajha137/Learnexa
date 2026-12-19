@@ -7,7 +7,7 @@ const flashcardSchema = new mongoose.Schema({
         required: true
     },
     documentId:{
-        ttype: mongoose.Schema.Types.ObjectId,
+        type: mongoose.Schema.Types.ObjectId,
         ref: 'Document',
         required: true
     },
