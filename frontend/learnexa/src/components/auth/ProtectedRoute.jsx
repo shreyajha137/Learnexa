@@ -1,20 +1,18 @@
-import React from 'react'
-import { Navigate, Outlet } from 'react-router-dom'
-import AppLayout from '../layout/AppLayout'
+import { Navigate, Outlet } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
+
 const ProtectedRoute = () => {
-    const isAuthenticated = true
-    const loading = false
+    const { user, loading } = useAuth();
 
-    if(loading){
-        return <div> Loading... </div>
+    if (loading) {
+        return <div>Loading...</div>;
     }
-  return  isAuthenticated ? (
-    <AppLayout>
-        <Outlet />
-    </AppLayout>
-  ):(
-    <Navigate to="/Login" replace />
-  );
-}
 
-export default ProtectedRoute
+    if (!user) {
+        return <Navigate to="/login" replace />;
+    }
+
+    return <Outlet />;
+};
+
+export default ProtectedRoute;
